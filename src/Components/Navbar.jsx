@@ -1,7 +1,8 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 export default function Navbar() {
+  let [showMenu, setShowMenu] = useState(false);
   let [settingData, SetSettingData] = useState({
     siteName: import.meta.env.VITE_APP_SITE_NAME,
     map1: import.meta.env.VITE_APP_MAP1,
@@ -17,63 +18,80 @@ export default function Navbar() {
   });
   return (
     <>
-      <header id="header" className="header fixed-top">
+      <header
+        id="header"
+        className={`header fixed-top ${showMenu ? "mobile-nav-active" : ""}`}
+      >
         <div className="topbar d-flex align-items-center dark-background">
           <div className="container d-flex justify-content-center justify-content-md-between">
             <div className="contact-info d-flex align-items-center">
-              <i className="ms-2 bi bi-geo-alt d-flex align-items-center">
-                <Link to={`${settingData.map1}`} target="_blank">
-                  {settingData.address}
-                </Link>
-              </i>
-              <i className="ms-2 bi bi-envelope d-flex align-items-center">
-                <Link to={`mailto:${settingData.email}`} target="_blank">
-                  {settingData.email}
-                </Link>
-              </i>
-              <i className="ms-2 bi bi-telephone d-flex align-items-center">
-                <Link to={`tel:${settingData.phone}`} target="_blank">
-                  {settingData.phone}
-                </Link>
-              </i>
-              <i className="ms-2 bi bi-whatsapp d-flex align-items-center">
-                <Link
-                  to={`https//wa.me/:${settingData.whatsapp}`}
-                  target="_blank"
-                >
+              <Link
+                to={`${settingData.map1}`}
+                target="_blank"
+                className="text-light d-flex me-2"
+              >
+                <i className="ms-2 bi bi-geo-alt me-1"></i>
+                <span className="d-none d-xl-block">{settingData.address}</span>
+              </Link>
+
+              <Link
+                to={`mailto:${settingData.email}`}
+                target="_blank"
+                className="text-light d-flex me-2"
+              >
+                <i className="ms-2 bi bi-envelope me-1"></i>
+                <span className="d-none d-xl-block">{settingData.email}</span>
+              </Link>
+
+              <Link
+                to={`tel:${settingData.phone}`}
+                target="_blank"
+                className="text-light d-flex me-2"
+              >
+                <i className="ms-2 bi bi-telephone me-1"></i>
+                <span className="d-none d-xl-block">{settingData.phone}</span>
+              </Link>
+
+              <Link
+                to={`https://wa.me/${settingData.whatsapp}`}
+                target="_blank"
+                className="text-light d-flex me-2"
+              >
+                <i className="ms-2 bi bi-whatsapp me-1"></i>
+                <span className="d-none d-xl-block">
                   {settingData.whatsapp}
-                </Link>
-              </i>
+                </span>
+              </Link>
             </div>
-            <div className="social-links d-none d-md-flex align-items-center">
-              <Link to={settingData.twitter} className="twitter">
+            <div className="social-links d-flex align-items-center">
+              <Link to={settingData.twitter} className="text-light">
                 <i className="bi bi-twitter-x"></i>
               </Link>
               <Link
                 to={settingData.facebook}
                 target="_blank"
-                className="facebook"
+                className="text-light"
               >
                 <i className="bi bi-facebook"></i>
               </Link>
               <Link
                 to={settingData.instagram}
                 target="_blank"
-                className="instagram"
+                className="text-light"
               >
                 <i className="bi bi-instagram"></i>
               </Link>
               <Link
                 to={settingData.linkedin}
                 target="_blank"
-                className="linkedin"
+                className="text-light"
               >
                 <i className="bi bi-linkedin"></i>
               </Link>
               <Link
                 to={settingData.youtube}
                 target="_blank"
-                className="linkedin"
+                className="text-light"
               >
                 <i className="bi bi-youtube"></i>
               </Link>
@@ -83,113 +101,68 @@ export default function Navbar() {
 
         <div className="branding d-flex align-items-cente">
           <div className="container position-relative d-flex align-items-center justify-content-between">
-            <a href="index.html" className="logo d-flex align-items-center">
+            <Link to="/" className="logo d-flex align-items-center">
               {/* <!-- <img src="assets/img/logo.webp" alt=""> --> */}
               <h1 className="sitename">{settingData.siteName}</h1>
-            </a>
+            </Link>
 
             <nav id="navmenu" className="navmenu">
               <ul>
                 <li>
-                  <a href="index.html" className="active">
-                    Home
-                  </a>
+                  <NavLink to="/">Home</NavLink>
                 </li>
                 <li>
-                  <a href="about.html">About</a>
+                  <NavLink to="/about">About</NavLink>
                 </li>
                 <li>
-                  <a href="departments.html">Departments</a>
+                  <NavLink to="/shop">Shop</NavLink>
                 </li>
                 <li>
-                  <a href="services.html">Services</a>
+                  <NavLink to="/feature">Features</NavLink>
                 </li>
                 <li>
-                  <a href="doctors.html">Doctors</a>
+                  <NavLink to="/faq">Faq</NavLink>
+                </li>
+                <li>
+                  <NavLink to="/contactus">Contact Us</NavLink>
+                </li>
+                <li>
+                  <NavLink to="/testimonial">Testimonial</NavLink>
                 </li>
                 <li className="dropdown">
                   <a href="#">
-                    <span>More Pages</span>{" "}
+                    <span>Saurabh Yadav</span>{" "}
                     <i className="bi bi-chevron-down toggle-dropdown"></i>
                   </a>
                   <ul>
                     <li>
-                      <a href="department-details.html">Department Details</a>
+                      <Link to="/profile?option=Profile">Profile</Link>
                     </li>
                     <li>
-                      <a href="service-details.html">Service Details</a>
+                      <Link to="/profile?option=Wishlist">Wishlist</Link>
                     </li>
                     <li>
-                      <a href="appointment.html">Appointment</a>
+                      <Link to="/profile?option=Orders">Orders</Link>
                     </li>
                     <li>
-                      <a href="testimonials.html">Testimonials</a>
+                      <Link to="/profile?option=Address">Address</Link>
                     </li>
                     <li>
-                      <a href="faq.html">Frequently Asked Questions</a>
+                      <Link to="/cart">Cart</Link>
                     </li>
                     <li>
-                      <a href="gallery.html">Gallery</a>
+                      <Link to="/checkout">Checkout</Link>
                     </li>
                     <li>
-                      <a href="terms.html">Terms</a>
-                    </li>
-                    <li>
-                      <a href="privacy.html">Privacy</a>
-                    </li>
-                    <li>
-                      <a href="404.html">404</a>
+                      <button className="btn ms-2">Logout</button>
                     </li>
                   </ul>
-                </li>
-                <li className="dropdown">
-                  <a href="#">
-                    <span>Dropdown</span>{" "}
-                    <i className="bi bi-chevron-down toggle-dropdown"></i>
-                  </a>
-                  <ul>
-                    <li>
-                      <a href="#">Dropdown 1</a>
-                    </li>
-                    <li className="dropdown">
-                      <a href="#">
-                        <span>Deep Dropdown</span>{" "}
-                        <i className="bi bi-chevron-down toggle-dropdown"></i>
-                      </a>
-                      <ul>
-                        <li>
-                          <a href="#">Deep Dropdown 1</a>
-                        </li>
-                        <li>
-                          <a href="#">Deep Dropdown 2</a>
-                        </li>
-                        <li>
-                          <a href="#">Deep Dropdown 3</a>
-                        </li>
-                        <li>
-                          <a href="#">Deep Dropdown 4</a>
-                        </li>
-                        <li>
-                          <a href="#">Deep Dropdown 5</a>
-                        </li>
-                      </ul>
-                    </li>
-                    <li>
-                      <a href="#">Dropdown 2</a>
-                    </li>
-                    <li>
-                      <a href="#">Dropdown 3</a>
-                    </li>
-                    <li>
-                      <a href="#">Dropdown 4</a>
-                    </li>
-                  </ul>
-                </li>
-                <li>
-                  <a href="contact.html">Contact</a>
                 </li>
               </ul>
-              <i className="mobile-nav-toggle d-xl-none bi bi-list"></i>
+              <i
+                className={`mobile-nav-toggle d-xl-none bi ${showMenu ? "bi-x" : "bi-list"}`}
+                onClick={() => setShowMenu(!showMenu)}
+              ></i>
             </nav>
           </div>
         </div>
